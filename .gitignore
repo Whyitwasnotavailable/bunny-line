@@ -1,0 +1,14 @@
+# Rust
+target/
+**/target/
+
+# Node
+node_modules/
+*.tgz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
