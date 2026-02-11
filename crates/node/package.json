@@ -1,0 +1,39 @@
+{
+  "name": "bunny-line",
+  "version": "0.3.0",
+  "description": "High-performance LINE webhook signature verification using Rust (N-API)",
+  "license": "MIT",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "*.node"
+  ],
+  "napi": {
+    "name": "bunny_line",
+    "triples": {
+      "defaults": true
+    }
+  },
+  "scripts": {
+    "build": "napi build --release",
+    "build:all": "napi build --release --platform --target",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "line",
+    "webhook",
+    "hmac",
+    "rust",
+    "napi",
+    "bun",
+    "node"
+  ]
+}

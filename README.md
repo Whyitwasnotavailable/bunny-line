@@ -31,15 +31,17 @@ if (!ok) {
 ## Development
 
 ### Build WASM
+
+go to root directory
 ```bash
 wasm-pack build crates/wasm \
   --target bundler \
-  --out-dir bindings/node/npm
+  --out-dir ../../bindings/node/npm
 ```
 
 or Inline
 ```bash
-wasm-pack build crates/wasm --target nodejs --out-dir bindings/node/npm
+wasm-pack build crates/wasm --target nodejs --out-dir ../../bindings/node/npm
 ```
 
 ```bash
