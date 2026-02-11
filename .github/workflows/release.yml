@@ -28,7 +28,7 @@ jobs:
 
       - run: npm install
 
-      - run: npx napi build --release --platform --target
+      - run: npx napi build --release --platform
 
       - uses: actions/upload-artifact@v4
         with:
