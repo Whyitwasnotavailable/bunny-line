@@ -26,22 +26,29 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      - name: Add mac target
+        if: matrix.os == 'macos-latest'
+        run: rustup target add aarch64-apple-darwin
+
       - run: npm install
 
-      - run: npx napi build --release
+      - name: Build macOS arm64
+        if: matrix.os == 'macos-latest'
+        run: npx napi build --release --platform --target aarch64-apple-darwin
+
+      - name: Build other platforms
+        if: matrix.os != 'macos-latest'
+        run: npx napi build --release --platform
 
       - uses: actions/upload-artifact@v4
         with:
           name: binaries-${{ matrix.os }}
-          path: "*.node"
+          path: |
+            crates/node/*.node
 
   publish:
     needs: build
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: crates/node
 
     steps:
       - uses: actions/checkout@v4
@@ -53,8 +60,15 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          path: .
+          path: artifacts
+
+      - name: Move binaries
+        run: |
+          find artifacts -name "*.node" -exec mv {} crates/node/ \;
 
       - run: npm publish
+        working-directory: crates/node
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+
